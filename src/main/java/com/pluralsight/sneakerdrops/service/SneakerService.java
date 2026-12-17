@@ -27,4 +27,10 @@ public class SneakerService {
     public Sneaker getById(int id) {
         return sneakerRepository.findById(id).orElse(null);
     }
+
+    public Sneaker create(Sneaker sneaker) {
+        sneaker.setSneakerId(0);
+        return sneakerRepository.save(sneaker);
+    }
 }
+
